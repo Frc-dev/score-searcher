@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>osu score explorer</h1>
+
+<form method="GET">
+
+    <input
+        name="q"
+        placeholder="beatmap"
+        value="{{ search }}"
+    >
+
+    <input
+        name="mod"
+        placeholder="mod"
+        value="{{ mod_filter }}"
+    >
+
+    <input
+        name="min_players"
+        type="number"
+        value="{{ min_players }}"
+        min="1"
+    >
+
+    <input
+        name="pp"
+        type="number"
+        step="1"
+        placeholder="PP (e.g. 500)"
+        value="{{ pp or '' }}"
+    >
+
+    <select name="sort">
+        <option value="count">Player Count</option>
+        <option value="max_pp">Highest PP</option>
+        <option value="range">PP Range</option>
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Beatmap</th>
+            <th>Mods</th>
+            <th>Players</th>
+            <th>PP Range</th>
+            <th>Details</th>
+            <th>Link</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for row in rows %}
+
+        <tr>
+            <td>{{ row.beatmap_id }}</td>
+            <td>{{ row.beatmap }} [{{ row.beatmap_difficulty }}]</td>
+            <td>{{ row.mods }}</td>
+            <td>{{ row.count }}</td>
+            <td>
+                {{ "%.2f"|format(row.min_pp) }}
+                -
+                {{ "%.2f"|format(row.max_pp) }}
+            </td>
+
+            <td>
+
+                <details>
+
+                    <summary>
+                        Expand
+                    </summary>
+
+                    <h4>Scores</h4>
+
+                    <ul>
+                    {% for score in row.scores|sort(attribute='pp', reverse=True) %}
+                        <li>
+                            {{ score.player }} — {{ "%.2f"|format(score.pp) }} pp
+                        </li>
+                    {% endfor %}
+                    </ul>
+
+                </details>
+
+            </td>
+            <td>
+                <a href="{{ row.link }}" target="_blank">
+                    Link
+                </a>
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
