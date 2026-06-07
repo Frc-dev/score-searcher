@@ -2,7 +2,7 @@ import time
 from api.fetch_top_scores import fetch_top_scores
 from player_list import playerList
 
-REQUEST_DELAY = 1.0
+REQUEST_DELAY = 0.05
 
 
 def fetch_all_players():
@@ -19,7 +19,7 @@ def fetch_all_players():
 
         print(f"Saved {player} ({len(scores)} scores)")
 
-        time.sleep(REQUEST_DELAY)
+        #time.sleep(REQUEST_DELAY)
 
     return results
 
